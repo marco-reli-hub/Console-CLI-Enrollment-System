@@ -1,10 +1,8 @@
 # Student Enrollment System
----
 Final project for Data Structures and Algorithms. A plain console application in **Java** with an **SQLite** database that manages students, enrolls them in subjects through a request queue, and waitlists them when a subject is full.
 
 
 ## Problem and Requirements
----
 Enrollment becomes disorganized when many students compete for limited seats: requests arrive in no fixed order, popular subjects fill up, and staff must search, sort and re-check records by hand.
 The system shall:
 - Manage student records
@@ -15,7 +13,6 @@ The system shall:
 
 
 ## Scope and Limitations 
----
 **Scope** 
 - Student registration 
 - Subject enrollment 
@@ -27,7 +24,6 @@ The system shall:
 
 
 ## How to Run the Program
----
 **Locate the Program Directory:**
 ```
 # Open the program folder and copy the file path
@@ -48,7 +44,6 @@ java -cp ".;sqlite-jdbc-3.54.1.0.jar" EnrollmentSystem
 
 
 # Program Process Flow
----
 
 ```
 Start
@@ -67,7 +62,6 @@ Show Main Menu (infinite loop until user chooses 0)
 When the program starts, it first opens the SQLite database and creates the necessary tables. It then loads all previously saved data (students, courses, completed subjects, enrollments, and waitlists) into memory using HashMaps and ArrayLists. After loading, the main menu appears and stays in a loop until the user chooses to exit.
 
 ## Main Menu Options
----
 
 | Option | Menu Name                   | Main Purpose                             | DSA Used                        |
 | :----: | --------------------------- | ---------------------------------------- | ------------------------------- |
@@ -89,7 +83,6 @@ The main menu has seven options:
 - `[0]` **Exit** - Close the database and end the program.
 
 ## `Menu [1]` – Student & Course Management
----
 
 When the user selects option 1, a sub-menu appears with these choices:
 ```
@@ -106,7 +99,6 @@ Sub-menu appears:
 ```
 
 ### `Sub Menu [A]` – Register Student
----
 
 ```
 [A] Register Student
@@ -125,7 +117,6 @@ The program asks for a Student ID, full name, and year level. It first checks th
 
 
 ### `Sub Menu [B]` – Add Course
----
 
 ```
 [B] Add Course
@@ -144,7 +135,6 @@ The program asks for a course code, title, capacity, and optional prerequisites.
 
 
 ### `Sub Menu [C]` – Record Completed Course
----
 
 ```
 [C] Record Completed Course
@@ -159,7 +149,6 @@ The user enters a student ID and a course code. The program finds the student in
 
 
 ### `Sub Menu [D/E]` – View All Students / View All Courses
----
 
 ```
 [D] View All Students / [E] View All Courses
@@ -172,7 +161,6 @@ These simply loop through the ArrayLists and print the information. No data is c
 
 
 ### `Sub Menu [F]` – Load Sample Courses
----
 
 ```
 [F] Load Sample Data
@@ -185,7 +173,6 @@ The program adds four sample students and three sample courses (including prereq
 
 
 ## `Menu [2]` – Enroll in a Course
----
 
 ```
 User chooses 2
@@ -247,7 +234,6 @@ After all requests in the Queue have been processed, the entire updated state is
 
 
 ## `Menu [3]` – Drop a Course
----
 
 ```
 1. Ask Student ID → HashMap lookup
@@ -285,7 +271,6 @@ Finally, the changes are saved to the database.
 
 
 ## `Menu [4]` – Undo Last Action
----
 
 ```
 1. Check if Stack history is empty → nothing to undo
@@ -311,7 +296,6 @@ After the reverse action is completed, the new state is saved to the database.
 
 
 ## `Menu [5]` – Search & Filter
----
 
 ```
 [A] Student by ID     → HashMap students.get()          (O(1))
@@ -333,7 +317,6 @@ Showing courses with available seats first sorts a copy of the course list using
 
 
 ## `Menu [6]` – Sort Roster / Waitlist
----
 
 ```
 1. Ask Course Code → HashMap lookup
